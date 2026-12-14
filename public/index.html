@@ -718,8 +718,6 @@ html.intro-on,html.intro-on body{overflow:hidden}
     const toDark=!r.classList.contains('is-dark');if(toDark)r.classList.add('is-dark');else r.classList.remove('is-dark');
     try{localStorage.setItem('sync-theme',toDark?'dark':'light')}catch(e){}
     sync();
-    window.scrollTo({left:x,top:y,behavior:'instant'});
-    if(window.ScrollTrigger){ScrollTrigger.refresh();window.scrollTo({left:x,top:y,behavior:'instant'});ScrollTrigger.update()}
     requestAnimationFrame(()=>{window.scrollTo({left:x,top:y,behavior:'instant'});r.style.scrollBehavior=prevBehavior});
   });sync()})();
 
