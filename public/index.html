@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="intro-on intro-auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -337,7 +337,7 @@ footer .brand .mark{width:36px;height:36px}footer .brand .wm b{font-size:22px}
 html.intro-on,html.intro-on body{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:200;background:#0B0812;color:#F3EDE6;display:grid;place-items:center;cursor:pointer;clip-path:circle(150% at var(--ix,50%) var(--iy,50%));transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
 .intro[hidden]{display:none}
-.intro.closing{clip-path:circle(0px at var(--ix,50%) var(--iy,50%))}
+.intro.closing{clip-path:circle(0px at var(--ix,50%) var(--iy,50%));pointer-events:none}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(123,92,224,.18),rgba(11,8,18,.92));pointer-events:none}
 .intro .gate{position:relative;z-index:2;cursor:auto;display:grid;justify-items:center;gap:20px;text-align:center;padding:24px}
 .intro .gate .brand .mark{width:64px;height:64px}.intro .gate .brand .wm b{font-size:44px}.intro .gate .brand .wm small{font-size:14px;margin-top:10px}
@@ -361,6 +361,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
   .intro .gate-brand{margin-bottom:22px}
 }
 .intro .gate>*{animation:gateIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes introSafety{to{opacity:0;pointer-events:none;visibility:hidden}}
+@keyframes introUnlock{to{overflow:auto}}
+html.intro-auto .intro{animation:introSafety .01s 12s forwards}
+html.intro-auto,html.intro-auto body{animation:introUnlock .01s 12s forwards}
 .intro .gate>*:nth-child(2){animation-delay:.35s}.intro .gate>*:nth-child(3){animation-delay:.55s}
 .intro .gate-brand .mark{display:none}
 @keyframes gateIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -397,7 +401,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Apresentação da Sync Soluções" hidden>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Apresentação da Sync Soluções">
   <canvas id="introOrb" class="intro-orb" aria-hidden="true"></canvas>
   <div class="gate">
     <span class="brand gate-brand"><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 9.5L24 9.5A8 8 0 0 0 40 9.5L48 9.5A4.5 4.5 0 0 1 52.5 14L52.5 40.5L35 53.5A5.5 5.5 0 0 1 29 53.5L11.5 40.5L11.5 14A4.5 4.5 0 0 1 16 9.5Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="10" r="4.6" fill="#D4FE3C"/></svg><span class="wm"><b>sync<i>.</i></b><small>Soluções</small></span></span>
@@ -408,9 +412,15 @@ html.intro-on,html.intro-on body{overflow:hidden}
   </div>
 </div>
 <script>
-/* decide antes de pintar a página: só na 1ª visita e sem link direto para uma seção */
-(function(){var seen=false;try{seen=localStorage.getItem('sync-intro-seen-v2')==='1'}catch(e){}
-  if((!seen&&!location.hash)||/abertura/.test(location.search+location.hash)){document.getElementById('intro').hidden=false;document.documentElement.classList.add('intro-on');window.__introOpen=true}})();
+/* abertura automática em toda carga + trava de segurança de 12s */
+window.__introOpen=true;
+window.__introFailsafe=setTimeout(function(){
+  var b=document.getElementById('intro');if(b)b.hidden=true;
+  document.documentElement.classList.remove('intro-on','intro-auto');
+  window.__introOpen=false;
+  if(window.syncPlayHero)try{window.syncPlayHero()}catch(e){}
+  if(window.ScrollTrigger)try{ScrollTrigger.refresh()}catch(e){}
+},12000);
 </script>
 <div class="atmo" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
@@ -477,7 +487,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
       if(da>0){for(let i=0;i<2;i++){const q=reduce?.5:((t*.45+i*.5)%1);x.shadowBlur=0;x.strokeStyle=soft?`rgba(91,63,208,${(1-q)*.6*da})`:`rgba(212,254,60,${(1-q)*.6*da})`;x.lineWidth=.6;x.beginPath();x.arc(32,10,5+q*16,0,6.283);x.stroke()}
         x.shadowColor='#D4FE3C';x.shadowBlur=22;x.fillStyle='#D4FE3C';x.beginPath();x.arc(32,10,4.2*da,0,6.283);x.fill();if(soft){x.shadowBlur=0;x.lineWidth=.7;x.strokeStyle='#16112A';x.stroke()}}
       x.restore()}
-    requestAnimationFrame(frame);
+    if(!(reduce&&isIntro))requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })}catch(e){console.warn('orb',e)}})();
@@ -888,27 +898,24 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
 })();
 </script>
 <script>
-/* ---- abertura sem vídeo: entrar, auto-entrada em 3s, rever ---- */
+/* ---- abertura sem vídeo: entrar, auto-entrada em 6s, rever ---- */
 (function(){
   const box=document.getElementById('intro');if(!box)return;
   let open=!box.hidden,autoTimer=0;
   function enter(){
     clearTimeout(autoTimer);
-    if(!open)return;open=false;try{localStorage.setItem('sync-intro-seen-v2','1')}catch(e){}
+    if(!open)return;open=false;
     const dot=document.querySelector('.nav .brand .mark');if(dot){const r=dot.getBoundingClientRect();box.style.setProperty('--ix',(r.left+r.width/2)+'px');box.style.setProperty('--iy',(r.top+r.height*.16)+'px')}
     box.classList.add('closing');
-    const done=()=>{box.hidden=true;document.documentElement.classList.remove('intro-on');window.__introOpen=false;if(window.syncPlayHero)window.syncPlayHero();if(window.ScrollTrigger)ScrollTrigger.refresh()};
+    const done=()=>{clearTimeout(window.__introFailsafe);box.hidden=true;document.documentElement.classList.remove('intro-on','intro-auto');window.__introOpen=false;if(window.syncPlayHero)window.syncPlayHero();if(window.ScrollTrigger)ScrollTrigger.refresh()};
     matchMedia('(prefers-reduced-motion: reduce)').matches?done():setTimeout(done,1050);
   }
   function show(){clearTimeout(autoTimer);open=true;box.hidden=false;box.classList.remove('closing');document.documentElement.classList.add('intro-on');window.__introOpen=true;setTimeout(()=>document.getElementById('introEnter').focus(),50)}
   document.getElementById('introEnter').addEventListener('click',enter);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)enter()});
-  box.addEventListener('click',e=>{if(!e.target.closest('button,a'))enter()});
-  box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>6)enter()},{passive:true});
-  let ty=null;box.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-  box.addEventListener('touchmove',e=>{if(ty!==null&&Math.abs(e.touches[0].clientY-ty)>40){ty=null;enter()}},{passive:true});
-  const rb=document.getElementById('replayBtn');if(rb)rb.addEventListener('click',show);
-  if(open){setTimeout(()=>document.getElementById('introEnter').focus(),50);autoTimer=setTimeout(enter,3000)}
+  const rb=document.getElementById('replayBtn');if(rb)rb.addEventListener('click',()=>{document.documentElement.classList.remove('intro-auto');show()});
+  function startAuto(){show();autoTimer=setTimeout(enter,6000)}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',startAuto,{once:true})}else{startAuto()}
 })();
 </script>
 </body>
