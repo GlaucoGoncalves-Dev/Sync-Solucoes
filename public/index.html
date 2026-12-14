@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sync Soluções</title>
 <meta name="description" content="Sync Soluções: desenvolvemos sistemas de gestão e de atendimento, sites, landing pages e planilhas com automação que trabalham pela sua empresa.">
+<link rel="canonical" href="https://www.syncsolucoes.com.br/">
+<meta property="og:title" content="Sync Soluções">
+<meta property="og:description" content="Sync Soluções: desenvolvemos sistemas de gestão e de atendimento, sites, landing pages e planilhas com automação que trabalham pela sua empresa.">
+<meta property="og:image" content="https://www.syncsolucoes.com.br/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sync Soluções">
+<meta property="og:url" content="https://www.syncsolucoes.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync Soluções">
+<meta name="twitter:description" content="Sync Soluções: desenvolvemos sistemas de gestão e de atendimento, sites, landing pages e planilhas com automação que trabalham pela sua empresa.">
+<meta name="twitter:image" content="https://www.syncsolucoes.com.br/assets/og-image.png">
 <meta name="theme-color" content="#F3EDE6">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{if(localStorage.getItem('sync-theme')==='dark')document.documentElement.classList.add('is-dark')}catch(e){}</script>
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:300;font-style:normal;font-display:swap;src:url('assets/fonts/bricolage-grotesque-latin-300-normal.woff2') format('woff2')}
@@ -74,10 +90,12 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .hero-side p{max-width:52ch;margin:0!important}
 .hero h1{font-size:clamp(28px,3.9vw,56px);margin-top:26px;font-weight:800}
 @media (min-width:900px){#orb{width:min(520px,33vw);height:min(520px,33vw);top:-10px}.hero h1{max-width:calc(100% - min(404px,34vw))}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block}
-.hero h1 .out{position:relative;display:inline-block;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--acc);--fill:100%}
-.hero h1 .out::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--acc);-webkit-text-stroke:0;clip-path:inset(-10% calc(100% - var(--fill)) -10% 0);transition:background-color .45s,color .45s}
+.hero h1 .out{position:relative;display:inline-block;white-space:nowrap;--fill:100%}
+.hero h1 .out-vis{position:relative;display:inline-block;color:transparent;-webkit-text-stroke:2px var(--acc)}
+.hero h1 .out-vis::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--acc);-webkit-text-stroke:0;clip-path:inset(-10% calc(100% - var(--fill)) -10% 0);transition:background-color .45s,color .45s}
 .hero .sub{font-family:var(--f-display);font-weight:300;font-size:clamp(20px,2.3vw,30px);color:var(--lavender);margin-top:14px;letter-spacing:-.01em}
 .hero-side p{color:var(--muted);margin-bottom:24px}
 .hero-side .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -173,6 +191,8 @@ section[id]{scroll-margin-top:96px}
 
 /* projects */
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (min-width:1024px){.projects:has(> .proj:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+@media (min-width:901px) and (max-width:1023px){.projects .proj:nth-child(3):last-child{grid-column:1/-1}}
 .proj{display:flex;flex-direction:column;border:1px solid rgba(243,237,230,.18);border-radius:26px;overflow:hidden;text-decoration:none;background:linear-gradient(145deg,rgba(168,152,216,.14),rgba(20,15,36,.58));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px -24px rgba(0,0,0,.6);transition:border-color .35s,box-shadow .35s}
 .proj:hover{border-color:rgba(212,254,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 28px 56px -22px rgba(123,92,224,.32)}
 .proj .vis{position:relative;aspect-ratio:16/10;overflow:hidden}
@@ -186,7 +206,7 @@ section[id]{scroll-margin-top:96px}
 .proj:hover .go b{transform:translateX(6px)}
 .proj .vis{container-type:inline-size}
 .vis.shot{border-bottom:1px solid var(--line)}
-.vis.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.vis.shot img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
 
 
 /* steps */
@@ -202,9 +222,14 @@ section[id]{scroll-margin-top:96px}
 .chipb:hover{border-color:var(--lime)}
 .chipb[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .copied{font-family:var(--f-mono);font-size:12px;color:var(--lime);letter-spacing:.1em;min-width:120px}
+.contact .ig-link{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;color:var(--lavender);text-decoration:none;transition:color .2s}
+.contact .ig-link:hover{color:var(--lime)}
+.contact .ig-link svg,.foot .ig-link svg{width:16px;height:16px;flex:none}
+.foot .ig-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.foot .ig-link:hover{text-decoration:underline;color:var(--acc)}
 @media (min-width:900px){
   .contact{display:grid;grid-template-columns:1.15fr .85fr;gap:24px 56px;align-items:start}
-  .contact h2,.contact .mail,.contact .lede{grid-column:1;margin:0}
+  .contact h2,.contact .mail,.contact .lede,.contact .ig-link{grid-column:1;margin:0;justify-self:start}
   .contact .pick{grid-column:2;grid-row:1;align-self:end;margin-bottom:0}
   .contact .ctas{grid-column:2;grid-row:2}
 }
@@ -251,7 +276,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .st2 .big{justify-self:end;font-family:var(--f-display);font-weight:800;font-size:clamp(120px,19vw,280px);line-height:.78;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--lavender);margin-bottom:-.04em}
 .st2:nth-child(3) .big{-webkit-text-stroke:0;color:var(--acc)}
 .mag{will-change:transform}
-@media (max-width:700px){.st2{grid-template-columns:1fr}.st2 .big{justify-self:start;font-size:110px}}
+@media (max-width:700px){
+  .st2{grid-template-columns:1fr;padding:32px 0;gap:14px}
+  .st2 p{margin-bottom:0}
+  .st2 .big{order:-1;justify-self:start;font-size:88px;line-height:1;margin-bottom:0}
+}
 
 /* ===== tema claro: a página fica creme; cards, projetos, vídeo e contato mantêm o violeta escuro ===== */
 :root:not(.is-dark){--ink:#F3EDE6;--cream:#16112A;--muted:rgba(22,17,42,.72);--line:rgba(22,17,42,.14);--acc:#5B3FD0;--lavender:#5B3FD0;color-scheme:light}
@@ -346,6 +375,12 @@ html.intro-on,html.intro-on body{overflow:hidden}
   .nav .wrap>nav{order:3}
   .hero-top,.head,.sites,.projects,.areas{grid-template-columns:1fr}
   section{padding:80px 0}
+}
+@media (max-width:520px){
+  .nav .wrap{gap:8px}
+  .nav-r{gap:6px}
+  .menu-btn{padding:0 12px;font-size:11px;letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+  .nav .nav-r .btn{padding:10px 12px;font-size:11px;letter-spacing:.06em;white-space:nowrap;flex-shrink:0}
 }
 @media (max-width:480px){
   #orb{opacity:.3!important;right:-45%;top:-40px;width:100vw;height:100vw}
@@ -450,10 +485,10 @@ html.intro-on,html.intro-on body{overflow:hidden}
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <h1><span class="ln"><span>Desenvolvemos sistemas de gestão e de atendimento,</span></span><span class="ln"><span>sites, landing pages e planilhas</span></span><span class="ln"><span>com <span class="out" data-t="automação">automação</span> que trabalham pela sua empresa.</span></span></h1>
+          <h1><span class="ln"><span>Desenvolvemos sistemas de gestão e de atendimento,</span></span><span class="ln"><span>sites, landing pages e planilhas</span></span><span class="ln"><span>com <span class="out"><span class="sr-only">automação</span><span class="out-vis" aria-hidden="true" data-t="automação">automação</span></span> que trabalham pela sua empresa.</span></span></h1>
         </div>
         <div class="hero-side">
-          <div><p class="sub" style="margin:0 0 14px">Sua empresa em sincronia. Gestão, atendimento e finanças trabalhando juntos. Organize sua empresa sem parar a operação.</p><p>A Sync conecta a gestão, o atendimento, as finanças e a presença digital da sua empresa. Uma área por vez, no ritmo do seu negócio.</p></div>
+          <p>Gestão, atendimento e finanças trabalhando juntos. Uma área por vez, no ritmo do seu negócio.</p>
           <div class="ctas">
             <a class="btn btn-lime mag" href="#areas">Ver as áreas</a>
             <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
@@ -631,6 +666,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
         <h2 class="split">Vamos colocar a sua empresa em sincronia?</h2>
         <a class="mail" href="mailto:syncsolucoesbr@gmail.com">syncsolucoesbr@<wbr>gmail.com</a>
         <p class="lede" style="margin-bottom:18px">Conte qual área mais pesa hoje na sua empresa e como ela funciona agora. A gente responde por e-mail.</p>
+        <a class="ig-link" href="https://www.instagram.com/syncsolucoes.oficial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@syncsolucoes.oficial</a>
         <div class="pick" role="group" aria-label="Área que mais pesa hoje">
           <button type="button" class="chipb" aria-pressed="false">Gestão</button>
           <button type="button" class="chipb" aria-pressed="false">CRM</button>
@@ -652,7 +688,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <footer>
   <div class="wrap">
     <span class="logo brand" role="img" aria-label="Sync Soluções"><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 9.5L24 9.5A8 8 0 0 0 40 9.5L48 9.5A4.5 4.5 0 0 1 52.5 14L52.5 40.5L35 53.5A5.5 5.5 0 0 1 29 53.5L11.5 40.5L11.5 14A4.5 4.5 0 0 1 16 9.5Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="10" r="4.6" class="dot"/></svg><span class="wm"><b>sync<i>.</i></b><small>Soluções</small></span></span>
-    <span class="foot">© 2026 Sync Soluções · <a href="mailto:syncsolucoesbr@gmail.com">syncsolucoesbr@gmail.com</a></span>
+    <span class="foot">© 2026 Sync Soluções · <a href="mailto:syncsolucoesbr@gmail.com">syncsolucoesbr@gmail.com</a> · <a class="ig-link" href="https://www.instagram.com/syncsolucoes.oficial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@syncsolucoes.oficial</a></span>
   </div>
 </footer>
 
@@ -676,7 +712,16 @@ html.intro-on,html.intro-on body{overflow:hidden}
 /* ---- tema claro / escuro ---- */
 (function(){const b=document.getElementById('themeBtn'),r=document.documentElement;if(!b)return;
   const sync=()=>{const d=r.classList.contains('is-dark');b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Fundo claro':'Fundo escuro');b.title=d?'Voltar ao fundo claro':'Mudar para fundo escuro'};
-  b.addEventListener('click',()=>{const toDark=!r.classList.contains('is-dark');if(toDark)r.classList.add('is-dark');else r.classList.remove('is-dark');try{localStorage.setItem('sync-theme',toDark?'dark':'light')}catch(e){}sync()});sync()})();
+  b.addEventListener('click',()=>{
+    const x=window.scrollX,y=window.scrollY;
+    const prevBehavior=r.style.scrollBehavior;r.style.scrollBehavior='auto';
+    const toDark=!r.classList.contains('is-dark');if(toDark)r.classList.add('is-dark');else r.classList.remove('is-dark');
+    try{localStorage.setItem('sync-theme',toDark?'dark':'light')}catch(e){}
+    sync();
+    window.scrollTo({left:x,top:y,behavior:'instant'});
+    if(window.ScrollTrigger){ScrollTrigger.refresh();window.scrollTo({left:x,top:y,behavior:'instant'});ScrollTrigger.update()}
+    requestAnimationFrame(()=>{window.scrollTo({left:x,top:y,behavior:'instant'});r.style.scrollBehavior=prevBehavior});
+  });sync()})();
 
 /* ---- mobile menu ---- */
 (function(){const b=document.getElementById('menuBtn'),n=document.querySelector('.nav');if(!b)return;
@@ -785,7 +830,7 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
   const animProj=(p,i)=>{
     gsap.from(p,{y:80,opacity:0,duration:1.1,ease:'expo.out',delay:i*.12,scrollTrigger:{trigger:p,start:'top 85%'}});
     gsap.from(p.querySelector('.vis'),{clipPath:'inset(18% 10% 18% 10% round 20px)',duration:1.4,ease:'expo.out',delay:i*.12,scrollTrigger:{trigger:p,start:'top 85%'}});
-    const im=p.querySelector('.vis img');if(im)gsap.fromTo(im,{scale:1.14,yPercent:5,transformOrigin:'50% 0%'},{scale:1.14,yPercent:-5,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
+    const im=p.querySelector('.vis img');if(im)gsap.fromTo(im,{scale:1.1,yPercent:4,transformOrigin:'0% 50%'},{scale:1.1,yPercent:-4,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
     tilt(p);
   };
   window.syncAnimateProj=(p,i)=>{animProj(p,i);ScrollTrigger.refresh()};
@@ -818,7 +863,8 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
 (function(){
   if(!/^https?:$/.test(location.protocol))return;
   const wrap=document.querySelector('#projetos .projects');if(!wrap)return;
-  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
+  const decodePuny=s=>{if(!s.startsWith('xn--'))return s;try{let a=s.slice(4),i=a.lastIndexOf('-'),b=i>0?a.slice(0,i):'',c=i>0?a.slice(i+1):a,out=[...b].map(x=>x.codePointAt(0)),n=128,idx=0,bias=72,p=0;while(p<c.length){let old=idx,w=1;for(let k=36;;k+=36){if(p>=c.length)return s;let ch=c.charCodeAt(p++),d=ch<58?ch-22:ch-97;idx+=d*w;let t=k<=bias?1:k>=bias+26?26:k-bias;if(d<t)break;w*=36-t}let len=out.length+1,delta=idx-old;bias=((d,f)=>{d=f?Math.floor(d/700):d>>1;d+=Math.floor(d/len);let k=0;while(d>455){d=Math.floor(d/35);k+=36}return Math.floor(k+36*d/(d+38))})(delta,old===0);n+=Math.floor(idx/len);idx%=len;out.splice(idx++,0,n)}return String.fromCodePoint(...out)}catch{return s}};
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'').split('.').map(decodePuny).join('.')}catch{return ''}};
   const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
   function card(p){
     const a=mk(p.url?'a':'div','proj');if(p.url){a.href=p.url;a.target='_blank';a.rel='noopener'}
