@@ -270,16 +270,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 
 /* steps (Trawelt) */
 .steps2{border-top:1px solid var(--line)}
-.st2{display:grid;grid-template-columns:1fr clamp(190px,26vw,360px);align-items:center;gap:30px;border-bottom:1px solid var(--line);padding:36px 0;overflow:visible}
+.st2{display:grid;grid-template-columns:1fr clamp(190px,26vw,360px);align-items:center;gap:30px;border-bottom:1px solid var(--line);padding:24px 0;overflow:visible}
 .st2 h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
 .st2 p{color:var(--muted);max-width:42ch;margin-bottom:0}
-.st2 .big{width:100%;justify-self:end;text-align:right;padding-right:8px;overflow:visible;font-family:var(--f-display);font-weight:800;font-size:clamp(120px,19vw,280px);line-height:1;letter-spacing:-.06em;paint-order:stroke fill;color:transparent;-webkit-text-stroke:2px var(--lavender);margin-bottom:0}
+.st2 .big{width:100%;justify-self:end;text-align:right;padding:0 8px 0 0;overflow:visible;font-family:var(--f-display);font-weight:800;font-size:clamp(120px,19vw,280px);line-height:.82;letter-spacing:-.06em;paint-order:stroke fill;color:transparent;-webkit-text-stroke:2px var(--lavender);margin:0}
 .st2:nth-child(3) .big{-webkit-text-stroke:0;color:var(--acc)}
 .mag{will-change:transform}
-@media (max-width:700px){
-  .st2{grid-template-columns:1fr;padding:24px 0;gap:14px}
+@media (max-width:768px){
+  .st2{grid-template-columns:1fr;padding:24px 0;gap:12px}
   .st2 p{margin-bottom:0}
-  .st2 .big{order:-1;width:auto;justify-self:start;text-align:left;padding-right:0;font-size:88px;line-height:1;margin-bottom:0}
+  .st2 .big{order:-1;width:auto;justify-self:start;text-align:left;padding:0;font-size:88px;line-height:1;margin:0}
 }
 
 /* ===== tema claro: a página fica creme; cards, projetos, vídeo e contato mantêm o violeta escuro ===== */
@@ -834,9 +834,10 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
   window.syncAnimateProj=(p,i)=>{animProj(p,i);ScrollTrigger.refresh()};
   gsap.utils.toArray('.proj').forEach(animProj);
 
-  // steps: giant numerals rise with scroll
+  // steps: giant numerals rise with scroll (desktop only so mobile numerals never overlap title)
+  mm.add('(min-width:769px)',()=>{gsap.utils.toArray('.st2').forEach(r=>{
+    gsap.from(r.querySelector('.big'),{yPercent:70,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom 70%',scrub:true}})})});
   gsap.utils.toArray('.st2').forEach(r=>{
-    gsap.from(r.querySelector('.big'),{yPercent:70,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom 70%',scrub:true}});
     gsap.from(r.querySelector('div'),{y:30,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 80%'}});
   });
 
